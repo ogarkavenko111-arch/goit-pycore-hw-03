@@ -1,18 +1,30 @@
-# Завдання 1
+
 from datetime import datetime
+import random
+import re
+from datetime import datetime, timedelta
+
+
+
+
+# Завдання 1
 
 def get_days_from_today (date):
-    choose_date = datetime.strptime(date,"%Y-%m-%d").date()
-    today_date = datetime.today().date()
-    delta = today_date - choose_date
+    try:
+        choose_date = datetime.strptime(date,"%Y-%m-%d").date()
+        today_date = datetime.today().date()
+        delta = today_date - choose_date
+        return delta.days
+    except ValueError:
+        print("Invalid date or format. Please use YYYY-MM-DD.")
+        return None
     
-    return delta.days
-
 print(get_days_from_today("2020-10-09"))
 print(get_days_from_today("2030-10-09"))
 
+
 # Завдання 2 
-import random
+
 def get_numbers_ticket (min, max, quantity):
     
     if min > max or quantity > (max - min + 1) or quantity <=0:
@@ -24,8 +36,9 @@ def get_numbers_ticket (min, max, quantity):
 
 print((get_numbers_ticket(1,36,5)))
 
+
 # Завдання 3
-import re
+
 def normalize_phone(phone_number):
     clean = re.sub(r"[^\d+]", "", phone_number)
     
@@ -48,7 +61,7 @@ for num in numbers:
 
 
 # Завдання 4
-from datetime import datetime, timedelta
+
 
 def get_upcoming_birthdays(users):
     today = datetime.today().date()
